@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nurin Farhana — TM2213 e-Portfolio</title>
+<style>
+  :root {
+    --green-dark:   #1A4731;
+    --green-mid:    #2D7A4F;
+    --green-light:  #4CAF80;
+    --green-pale:   #E8F5EE;
+    --beige:        #F5F0E8;
+    --beige-mid:    #EDE5D8;
+    --text-black:   #1A1A1A;
+    --text-muted:   #5A6E61;
+    --white:        #FFFFFF;
+    --radius:       12px;
+    --shadow:       0 4px 24px rgba(26,71,49,.10);
+    --shadow-card:  0 2px 12px rgba(26,71,49,.08);
+    --nav-h:        64px;
+    --font-display: 'Georgia', 'Times New Roman', serif;
+    --font-body:    'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body { font-family: var(--font-body); color: var(--text-black); background: var(--beige); line-height: 1.65; }
+  img  { max-width: 100%; display: block; }
+  a    { color: var(--green-mid); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 3px solid var(--green-light); outline-offset: 3px; }
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--green-dark);
+    height: var(--nav-h);
+    display: flex; align-items: center;
+    padding: 0 2rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,.25);
+  }
+  .nav-brand {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--green-pale);
+    font-weight: bold;
+    letter-spacing: .02em;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--beige-mid);
+    font-size: .875rem;
+    font-weight: 500;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--white); text-decoration: none; }
+  #nav-toggle { display: none; }
+  .hamburger {
+    display: none;
+    flex-direction: column; gap: 5px; cursor: pointer;
+    background: none; border: none; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--beige-mid); border-radius: 2px; transition: .3s;
+  }
+  @media (max-width: 680px) {
+    .hamburger { display: flex; }
+    .nav-links {
+      display: none;
+      flex-direction: column; gap: 0;
+      position: absolute; top: var(--nav-h); left: 0; right: 0;
+      background: var(--green-dark);
+      padding: 1rem 2rem 1.5rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,.3);
+    }
+    #nav-toggle:checked ~ .nav-links { display: flex; }
+    .nav-links a { font-size: 1rem; padding: .5rem 0; }
+  }
+  section { padding: 5rem 1.5rem; }
+  section:nth-child(even) { background: var(--beige-mid); }
+  .container { max-width: 960px; margin: 0 auto; }
+  .section-label {
+    font-size: .75rem; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--green-mid);
+    margin-bottom: .5rem;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    color: var(--green-dark);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+  h3 { font-size: 1.15rem; font-weight: 700; color: var(--green-dark); margin-bottom: .5rem; }
+  p { color: var(--text-muted); margin-bottom: .75rem; }
+  p:last-child { margin-bottom: 0; }
+  #home {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 55%, var(--green-light) 100%);
+    color: var(--white);
+    padding: 6rem 1.5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #home::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-inner { max-width: 960px; margin: 0 auto; position: relative; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: .3rem .9rem;
+    font-size: .78rem; font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--green-pale);
+    margin-bottom: 1.25rem;
+  }
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: bold; line-height: 1.1;
+    color: var(--white);
+    margin-bottom: .5rem;
+  }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: .75rem 1.5rem;
+    font-size: .85rem; color: rgba(255,255,255,.7);
+    border-top: 1px solid rgba(255,255,255,.15);
+    padding-top: 1.5rem;
+  }
+  .hero-meta span strong { color: var(--white); }
+  .sdg-pill {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+    border-radius: var(--radius); padding: .75rem 1.25rem;
+    margin-top: 1.75rem; font-size: .9rem; color: var(--white);
+    max-width: fit-content;
+  }
+  .sdg-pill .sdg-num {
+    font-family: var(--font-display); font-size: 1.5rem; font-weight: bold;
+    color: var(--green-pale);
+  }
+  .intro-text {
+    font-size: 1.05rem; color: rgba(255,255,255,.85);
+    max-width: 640px; margin-top: 1.25rem; line-height: 1.7;
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform .2s, box-shadow .2s;
+    border: 1px solid rgba(45,122,79,.08);
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .card-video {
+    position: relative; padding-top: 56.25%;
+    background: var(--green-dark);
+    flex-shrink: 0;
+  }
+  .card-video iframe {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+  .card-body { padding: 1.25rem 1.25rem 1.5rem; flex: 1; display: flex; flex-direction: column; }
+  .card-tag {
+    font-size: .7rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--green-mid);
+    margin-bottom: .35rem;
+  }
+  .card-body h3 { margin-bottom: .4rem; }
+  .card-desc { font-size: .9rem; color: var(--text-muted); flex: 1; }
+  .card-reflection {
+    margin-top: 1rem; padding: .85rem 1rem;
+    background: var(--green-pale);
+    border-left: 3px solid var(--green-light);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-size: .855rem; color: var(--text-muted);
+    font-style: italic; line-height: 1.6;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: .4rem;
+    margin-top: 1rem;
+    padding: .55rem 1.1rem;
+    border-radius: 8px;
+    font-size: .85rem; font-weight: 600;
+    background: var(--green-dark); color: var(--white);
+    transition: background .2s;
+    border: none; cursor: pointer; text-decoration: none;
+  }
+  .btn:hover { background: var(--green-mid); text-decoration: none; color: var(--white); }
+  .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .project-problem { font-size: .85rem; color: var(--text-muted); margin-bottom: .5rem; }
+  .project-problem strong { color: var(--text-black); }
+  .card-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: auto; }
+  .reflection-box {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-card);
+    border-left: 6px solid var(--green-mid);
+    margin-top: 2rem;
+  }
+  .reflection-box p { font-size: 1.05rem; line-height: 1.8; }
+  .skills-cloud { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 2rem; }
+  .skill-tag {
+    background: var(--white);
+    border: 1.5px solid var(--green-light);
+    border-radius: 999px;
+    padding: .4rem 1rem;
+    font-size: .85rem; font-weight: 500;
+    color: var(--green-dark);
+    transition: background .2s;
+  }
+  .skill-tag:hover { background: var(--green-pale); }
+  .resource-list { list-style: none; margin-top: 1.5rem; display: flex; flex-direction: column; gap: .75rem; }
+  .resource-list li {
+    background: var(--white); border-radius: var(--radius);
+    padding: .9rem 1.2rem;
+    box-shadow: var(--shadow-card);
+    display: flex; align-items: flex-start; gap: .75rem;
+    font-size: .9rem; color: var(--text-muted);
+  }
+  .resource-list li::before { content: '→'; color: var(--green-mid); font-weight: bold; flex-shrink: 0; margin-top: .05em; }
+  .resource-list li strong { color: var(--text-black); }
+  footer {
+    background: var(--green-dark);
+    color: rgba(255,255,255,.7);
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    font-size: .875rem;
+  }
+  footer strong { color: var(--white); }
+  .footer-divider { margin: .5rem auto; width: 40px; height: 2px; background: var(--green-light); border-radius: 2px; }
+  @media (max-width: 520px) {
+    section { padding: 3.5rem 1rem; }
+    .reflection-box { padding: 1.5rem; }
+    .card-actions .btn { font-size: .78rem; padding: .5rem .8rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Main navigation">
+  <span class="nav-brand">Nurin Farhana · TM2213</span>
+  <label class="hamburger" for="nav-toggle" aria-label="Toggle navigation menu">
+    <span></span><span></span><span></span>
+  </label>
+  <input type="checkbox" id="nav-toggle" hidden />
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#labs">Labs</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#reflection">Reflection</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#resources">Resources</a></li>
+  </ul>
+</nav>
+
+<section id="home" aria-label="Introduction">
+  <div class="hero-inner">
+    <div class="hero-badge">TM2213 · Mobile Application Programming · 2IT1</div>
+    <h1 class="hero-name">Nurin Farhana<br>binti Zarimi</h1>
+    <p class="intro-text">
+      I am an Information Technology student at Universiti Kebangsaan Malaysia (UKM) with a passion for building meaningful mobile applications. Throughout this course, I developed EthicScan, an Android app that empowers consumers to make sustainable fashion choices by providing ethical brand ratings and sustainability insights. This e-Portfolio documents my learning journey, from foundational UI design to full-stack mobile development with cloud integration.
+    </p>
+    <div class="sdg-pill" role="note" aria-label="Aligned with SDG 12 Responsible Consumption and Production">
+      <span class="sdg-num">12</span>
+      <span><strong>SDG 12 — Responsible Consumption &amp; Production</strong><br>
+      <small>Because consumers deserve transparent, accessible information to make ethical purchasing decisions.</small></span>
+    </div>
+    <div class="hero-meta">
+      <span><strong>Matric No:</strong> A212019</span>
+      <span><strong>Email:</strong> a212019@siswa.ukm.edu.my</span>
+      <span><strong>Instructor:</strong> Dr. Rimaniza binti Zainal Abidin</span>
+      <span><strong>Programme:</strong> TM2213 Mobile Application Programming</span>
+    </div>
+  </div>
+</section>
+
+<section id="labs" aria-label="Lab submissions">
+  <div class="container">
+    <p class="section-label">Learning by Doing</p>
+    <h2>Lab Submissions</h2>
+    <p>Each lab built progressively on the last, covering core Android development concepts using Kotlin and Jetpack Compose.</p>
+    <div class="cards-grid">
+
+      <article class="card">
+        <div class="card-video">
+          <iframe src="https://www.youtube.com/embed/Gp_llaeF3sw" title="Lab 1 – UI Design demo video" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Lab 1</p>
+          <h3>User Interface Design</h3>
+          <p class="card-desc">Built a static single-screen UI using Jetpack Compose, exploring layout composables such as Column, Row, Box, and basic styling with Material 3 components.</p>
+          <blockquote class="card-reflection">Lab 1 gave me my first hands-on experience with Jetpack Compose's declarative approach, which felt very different from traditional XML layouts. I learned how to structure composable functions and apply modifiers to control spacing and appearance. It was a solid foundation that made every subsequent lab feel more intuitive.</blockquote>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-video">
+          <iframe src="https://www.youtube.com/embed/lCKHvSR4O1U" title="Lab 2 – Interaction and State demo video" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Lab 2</p>
+          <h3>Interaction &amp; State</h3>
+          <p class="card-desc">Introduced stateful composables using <code>remember</code> and <code>mutableStateOf</code>, handling button clicks and real-time UI updates within a single screen.</p>
+          <blockquote class="card-reflection">Understanding the difference between stateless and stateful composables was a turning point for me in this lab. I discovered how Compose automatically recomposes only the parts of the UI that need to change, which made the app feel responsive and efficient. Managing state correctly here set me up for the ViewModel pattern introduced later.</blockquote>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-video">
+          <iframe src="https://www.youtube.com/embed/YI32h4HQo_Q" title="Lab 3 – Material Design demo video" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Lab 3</p>
+          <h3>Material Design &amp; Theming</h3>
+          <p class="card-desc">Applied Material 3 theming with a custom <code>AppTheme</code> in <code>Theme.kt</code>, including custom colour schemes, typography with DM Sans, and consistent component styling.</p>
+          <blockquote class="card-reflection">Lab 3 taught me the importance of a single source of truth for theming — replacing redundant theme functions with a unified <code>AppTheme</code> eliminated inconsistencies across screens. I also learned to name drawable and font resources in lowercase underscore format to satisfy Android's strict resource naming rules. Getting the theme right here made EthicScan's green-and-beige identity come alive.</blockquote>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-video">
+          <iframe src="https://www.youtube.com/embed/6-AZBL7_m28" title="Lab 4 – Navigation demo video" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Lab 4</p>
+          <h3>Navigation &amp; ViewModel</h3>
+          <p class="card-desc">Built multi-screen navigation using <code>NavController</code> and <code>NavHost</code>, with a shared <code>EthicViewModel</code> using the StateFlow backing property pattern and route-based arguments.</p>
+          <blockquote class="card-reflection">Implementing the <code>private val _state / public val state</code> StateFlow pattern was the most valuable concept I took from this lab, as it enforces unidirectional data flow and prevents external mutation of UI state. Setting up bottom navigation and hiding it on detail screens required careful composable coordination that deepened my understanding of Compose's composition lifecycle. This lab transformed EthicScan from a static prototype into a navigable, data-driven application.</blockquote>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-video">
+          <iframe src="https://www.youtube.com/embed/fvH5bzQgVrY" title="Lab 5 – Room Database demo video" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Lab 5</p>
+          <h3>Room Database Persistence</h3>
+          <p class="card-desc">Integrated Room for local data persistence using the three mandatory annotations — <code>@Entity</code>, <code>@Dao</code>, and <code>@Database</code> — with suspend functions inside coroutine scopes.</p>
+          <blockquote class="card-reflection">Room's annotation-driven approach made defining the local database surprisingly readable, but I had to be careful about running database operations in coroutine contexts to avoid blocking the main thread. I encountered and resolved a <code>lifecycleRuntimeKtx</code> Gradle version conflict by downgrading from 2.8.7 to 2.8.3, which taught me to always verify dependency compatibility. Persisting favourite brands locally gave EthicScan a meaningful offline-first capability.</blockquote>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="projects" aria-label="Project submissions">
+  <div class="container">
+    <p class="section-label">Capstone Work</p>
+    <h2>Projects</h2>
+    <p>Projects pushed beyond individual lab concepts, integrating multiple technologies into complete, deployable Android applications.</p>
+    <div class="cards-grid">
+
+      <article class="card">
+        <div class="card-video">
+          <iframe src="https://www.youtube.com/embed/fV2fhojwFPU" title="Project 1 – EthicScan Video Screen Recording" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Project 1 · Lab 4 + Working Features</p>
+          <h3>EthicScan</h3>
+          <p class="project-problem"><strong>Problem:</strong> Consumers have no quick, mobile-friendly way to verify whether a fashion brand aligns with ethical and sustainable production standards before making a purchase decision.</p>
+          <p class="card-desc">A multi-screen Android app featuring brand search, ethical ratings, a favourites system, and a detailed brand profile screen. Built on Jetpack Compose with shared ViewModel state and Navigation Compose.</p>
+          <blockquote class="card-reflection">Combining navigation, ViewModel, and StateFlow in a single cohesive project showed me how Android architecture components complement each other in production-grade apps. I learned to pass route arguments safely using URL-encoded strings and to manage complex UI state with a unified <code>EthicUiState</code> data class. This project gave me the confidence to extend EthicScan further with real APIs and cloud services in Project 2.</blockquote>
+          <div class="card-actions">
+            <a href="https://github.com/nrinfrhana/EthicScan-Project1" class="btn" target="_blank" rel="noopener noreferrer" aria-label="View Project 1 EthicScan source code on GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-video">
+          <iframe src="https://www.youtube.com/embed/z96VE6k9-So" title="Project 2 – EthicScan Full Stack Video Screen Recording" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Project 2 · Lab 5 + API + Sensors + Cloud</p>
+          <h3>EthicScan — Full Edition</h3>
+          <p class="project-problem"><strong>Problem:</strong> Beyond static brand ratings, users need live news, a community reporting channel, and location-aware discovery of ethical shops — all backed by persistent cloud data.</p>
+          <p class="card-desc">Extended EthicScan with Firebase Firestore community reports, Retrofit + GNews API for live sustainability news, GPS-based nearby ethical shop discovery, and a Shopee-style checkout flow. Eight screens total with a Community tab in the bottom navigation.</p>
+          <blockquote class="card-reflection">Integrating Firestore alongside Room taught me when to use cloud versus local storage — community data is inherently social and needs Firestore, while user favourites benefit from Room's offline reliability. Wiring up the GNews API with Retrofit showed me how to handle asynchronous network responses safely within a ViewModel using coroutines. Building the full Shopee-style checkout flow (CheckoutDetails → MockPayment → OrderSuccess) made me appreciate the importance of modelling each screen as a discrete navigation destination with clear entry and exit states.</blockquote>
+          <div class="card-actions">
+            <a href="https://github.com/nrinfrhana/EthicScan-Project2" class="btn" target="_blank" rel="noopener noreferrer" aria-label="View Project 2 EthicScan Full Edition source code on GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="reflection" aria-label="Learning reflection">
+  <div class="container">
+    <p class="section-label">Looking Back</p>
+    <h2>Reflection &amp; Learning Journey</h2>
+    <div class="reflection-box">
+      <p>When I began TM2213, I had never written a single line of Kotlin or used Jetpack Compose. By the end, I had shipped a full-stack Android application connecting to a cloud database, a live news API, and GPS hardware. The most transformative shift in my thinking was moving from imperative, view-based programming to Compose's declarative model: instead of telling the UI what to do step by step, I learned to describe what it should look like for any given state and let the framework handle the rest.</p>
+      <p>Debugging real integration issues — a Gradle version conflict, a Firestore region misconfiguration, a <code>StateFlow</code> not emitting updates because of a missing <code>copy()</code> call — taught me far more than any textbook could. Each error forced me to read documentation carefully, understand dependency graphs, and reason about concurrency and thread safety in a production context.</p>
+      <p>EthicScan started as a lab exercise and grew into something I am genuinely proud of — an app aligned with a cause I believe in. Building around SDG 12 kept every design decision grounded in real purpose: every feature I added had to answer the question "does this help a consumer make a more ethical choice?" That constraint made me a more intentional developer.</p>
+      <p>Going forward, I want to explore machine learning integration with ML Kit to automatically scan clothing tags and return ethical ratings, and to publish EthicScan on the Google Play Store. This course gave me the foundation and the confidence to pursue both.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills" aria-label="Technical skills">
+  <div class="container">
+    <p class="section-label">Tech Stack</p>
+    <h2>Skills &amp; Technologies</h2>
+    <p>Tools and frameworks used across labs and projects in this course:</p>
+    <div class="skills-cloud" role="list">
+      <span class="skill-tag" role="listitem">Kotlin</span>
+      <span class="skill-tag" role="listitem">Jetpack Compose</span>
+      <span class="skill-tag" role="listitem">ViewModel</span>
+      <span class="skill-tag" role="listitem">StateFlow</span>
+      <span class="skill-tag" role="listitem">Navigation Compose</span>
+      <span class="skill-tag" role="listitem">Room Database</span>
+      <span class="skill-tag" role="listitem">Retrofit</span>
+      <span class="skill-tag" role="listitem">Firebase Firestore</span>
+      <span class="skill-tag" role="listitem">FusedLocationProviderClient</span>
+      <span class="skill-tag" role="listitem">GNews API</span>
+      <span class="skill-tag" role="listitem">Material 3</span>
+      <span class="skill-tag" role="listitem">Coroutines</span>
+      <span class="skill-tag" role="listitem">Android Studio</span>
+      <span class="skill-tag" role="listitem">Gradle</span>
+      <span class="skill-tag" role="listitem">GitHub</span>
+      <span class="skill-tag" role="listitem">DM Sans Typography</span>
+      <span class="skill-tag" role="listitem">Custom Theming</span>
+      <span class="skill-tag" role="listitem">Semantic HTML5</span>
+    </div>
+  </div>
+</section>
+
+<section id="resources" aria-label="Resources and references">
+  <div class="container">
+    <p class="section-label">References &amp; Acknowledgements</p>
+    <h2>Resources</h2>
+    <ul class="resource-list" aria-label="List of APIs, libraries, and tools used">
+      <li><strong>Jetpack Compose Documentation</strong> — Official Android developer docs used throughout all labs for composable APIs, modifiers, and state management. <a href="https://developer.android.com/compose" target="_blank" rel="noopener">developer.android.com/compose</a></li>
+      <li><strong>Room Persistence Library</strong> — Android Jetpack Room guide for @Entity, @Dao, @Database annotations and coroutine integration. <a href="https://developer.android.com/training/data-storage/room" target="_blank" rel="noopener">developer.android.com/room</a></li>
+      <li><strong>Firebase Firestore</strong> — Cloud NoSQL database for community reports. Singapore region, test mode. <a href="https://firebase.google.com/docs/firestore" target="_blank" rel="noopener">firebase.google.com/docs/firestore</a></li>
+      <li><strong>Retrofit 2</strong> — Type-safe HTTP client for Android used to consume the GNews REST API. <a href="https://square.github.io/retrofit/" target="_blank" rel="noopener">square.github.io/retrofit</a></li>
+      <li><strong>GNews API</strong> — Live news aggregation API used on the HomeScreen to surface sustainability and ethical fashion headlines. <a href="https://gnews.io" target="_blank" rel="noopener">gnews.io</a></li>
+      <li><strong>Google Play Services — FusedLocationProviderClient</strong> — GPS integration for discovering nearby ethical fashion shops. <a href="https://developers.google.com/location-context/fused-location-provider" target="_blank" rel="noopener">developers.google.com</a></li>
+      <li><strong>Material 3 Design System</strong> — Design tokens, colour roles, and component specifications from Google's Material Design 3. <a href="https://m3.material.io" target="_blank" rel="noopener">m3.material.io</a></li>
+      <li><strong>Good On You</strong> — Conceptual inspiration for ethical brand rating UX and SDG 12 alignment. <a href="https://goodonyou.eco" target="_blank" rel="noopener">goodonyou.eco</a></li>
+      <li><strong>AI Assistance — Claude by Anthropic</strong> — Used to assist with code explanations, debugging Gradle dependency conflicts, generating VSR scripts, and producing this e-Portfolio. All code was reviewed, understood, and adapted by the student.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-divider" aria-hidden="true"></div>
+  <p><strong>Nurin Farhana binti Zarimi</strong> &nbsp;·&nbsp; Matric No: A212019</p>
+  <p style="margin-top:.4rem;">TM2213 Mobile Application Programming · Universiti Kebangsaan Malaysia · 2025</p>
+  <p style="margin-top:.4rem; font-size: .78rem; opacity: .6;">Aligned with SDG 12 — Responsible Consumption &amp; Production</p>
+</footer>
+
+</body>
+</html>
